@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="600" viewBox="0 0 1200 600" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" role="img" aria-labelledby="title">
+  <title id="title">agent-ready-warehouse: before and after</title>
+  <defs>
+    <marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#f87171"/></marker>
+    <marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#4ade80"/></marker>
+  </defs>
+  <rect width="1200" height="600" rx="16" fill="#0f172a"/>
+
+  <text x="40" y="58" font-size="30" font-weight="700" fill="#f1f5f9" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">agent-ready-warehouse</text>
+  <text x="40" y="92" font-size="18" fill="#94a3b8">Fixes: an AI agent giving wrong answers to questions about your company's data</text>
+
+  <!-- WITHOUT -->
+  <rect x="40" y="120" width="540" height="460" rx="12" fill="#1a1417" stroke="#7f1d1d"/>
+  <text x="64" y="156" font-size="15" font-weight="700" fill="#f87171" letter-spacing="1.5">WITHOUT THE SKILL</text>
+  <rect x="64" y="174" width="492" height="44" rx="8" fill="#273244"/>
+  <text x="84" y="202" font-size="16" fill="#e2e8f0">"What was our trial-to-paid conversion last quarter?"</text>
+
+  <rect x="230" y="236" width="160" height="40" rx="8" fill="#334155"/>
+  <text x="310" y="262" font-size="16" font-weight="600" fill="#f1f5f9" text-anchor="middle">AI agent</text>
+  <g stroke="#f87171" stroke-width="2" fill="none">
+    <path d="M290 276 L148 318" marker-end="url(#red)"/>
+    <path d="M310 276 L310 318" marker-end="url(#red)"/>
+    <path d="M330 276 L472 318" marker-end="url(#red)"/>
+  </g>
+  <g text-anchor="middle">
+    <rect x="64" y="322" width="150" height="56" rx="8" fill="#2a1f24" stroke="#7f1d1d"/>
+    <text x="139" y="346" font-size="15" font-weight="600" fill="#f1f5f9">Salesforce MCP</text>
+    <text x="139" y="367" font-size="13" fill="#fca5a5">SOQL queries</text>
+    <rect x="235" y="322" width="150" height="56" rx="8" fill="#2a1f24" stroke="#7f1d1d"/>
+    <text x="310" y="346" font-size="15" font-weight="600" fill="#f1f5f9">Jira MCP</text>
+    <text x="310" y="367" font-size="13" fill="#fca5a5">JQL queries</text>
+    <rect x="406" y="322" width="150" height="56" rx="8" fill="#2a1f24" stroke="#7f1d1d"/>
+    <text x="481" y="346" font-size="15" font-weight="600" fill="#f1f5f9">Slack MCP</text>
+    <text x="481" y="367" font-size="13" fill="#fca5a5">keyword search</text>
+  </g>
+  <g font-size="16" fill="#fca5a5">
+    <text x="64" y="414">✗  Messy, unmodeled data in each source system</text>
+    <text x="64" y="442">✗  No joins across systems</text>
+    <text x="64" y="470">✗  Guesses what "conversion" means</text>
+  </g>
+  <rect x="64" y="508" width="492" height="48" rx="8" fill="#3b1d24"/>
+  <text x="84" y="538" font-size="17" font-weight="600" fill="#fecaca">✗  Answer: 31%. The dashboard says 18%.</text>
+
+  <!-- WITH -->
+  <rect x="620" y="120" width="540" height="460" rx="12" fill="#121c17" stroke="#166534"/>
+  <text x="644" y="156" font-size="15" font-weight="700" fill="#4ade80" letter-spacing="1.5">WITH THE SKILL</text>
+  <rect x="644" y="174" width="492" height="44" rx="8" fill="#273244"/>
+  <text x="664" y="202" font-size="16" fill="#e2e8f0">"What was our trial-to-paid conversion last quarter?"</text>
+
+  <rect x="810" y="236" width="160" height="40" rx="8" fill="#334155"/>
+  <text x="890" y="262" font-size="16" font-weight="600" fill="#f1f5f9" text-anchor="middle">AI agent</text>
+  <path d="M890 276 L890 296" stroke="#4ade80" stroke-width="2" marker-end="url(#green)"/>
+  <rect x="730" y="300" width="320" height="44" rx="8" fill="#14301f" stroke="#166534"/>
+  <text x="890" y="328" font-size="15" fill="#f1f5f9" text-anchor="middle"><tspan font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" fill="#4ade80">AGENTS.ROOT</tspan>  the map of your data</text>
+  <path d="M890 344 L890 360" stroke="#4ade80" stroke-width="2" marker-end="url(#green)"/>
+  <rect x="670" y="364" width="440" height="56" rx="8" fill="#14301f" stroke="#166534"/>
+  <text x="890" y="388" font-size="15" font-weight="600" fill="#f1f5f9" text-anchor="middle">Modeled data warehouse</text>
+  <text x="890" y="408" font-size="13" fill="#86efac" text-anchor="middle">tables · columns · joins · metric definitions</text>
+  <g font-size="16" fill="#86efac">
+    <text x="644" y="446">✓  One database, so real joins across sources</text>
+    <text x="644" y="470">✓  Definitions read from the map, not guessed</text>
+    <text x="644" y="494">✓  Known-answer evals run in CI</text>
+  </g>
+  <rect x="644" y="508" width="492" height="48" rx="8" fill="#14301f"/>
+  <text x="664" y="538" font-size="17" font-weight="600" fill="#bbf7d0">✓  Answer: 18%. Matches the dashboard.</text>
+</svg>

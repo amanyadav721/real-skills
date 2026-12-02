@@ -78,7 +78,7 @@ description: Use when tests pass locally but fail in CI with date or time assert
    - **Does it trigger?** Try 3–5 prompts that should load the skill (paste the raw error; describe the symptom without naming the cause) and 2–3 near-misses that shouldn't. If it misfires, fix the description.
    - **Does it help?** Give the agent the original problem with the skill, then again in a plain `claude` session without it. If the agent does just as well without the skill, the skill isn't adding anything yet.
 
-6. **Add a row** to the Skills table in [README.md](README.md), then open a PR.
+6. **Add a row** to the Skills table in [README.md](README.md), then open a PR. Optionally, add a before/after image at `docs/images/<your-skill-name>.svg` (copy an existing one as a starting point) and show it under "What each skill fixes". Keep images out of the skill folder so they don't get installed with the skill.
 
 ## Scripts
 

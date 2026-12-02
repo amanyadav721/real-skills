@@ -1,5 +1,7 @@
 # real-skills
 
+![real-skills: Agent Skills for real coding problems](docs/images/banner.svg)
+
 Open-source [Agent Skills](https://agentskills.io) for real coding problems.
 
 ## What this is for
@@ -23,6 +25,17 @@ Skills follow the open [Agent Skills spec](https://agentskills.io/specification)
 | Skill | Problem it solves |
 |-------|-------------------|
 | [agent-ready-warehouse](skills/agent-ready-warehouse) | Your AI agent gives wrong answers to data questions, or you're about to wire it to Salesforce or Jira through MCP servers. Sets up the open Agents Schema standard so the agent queries your modeled warehouse with a map of what everything means. |
+| [trustworthy-testing](skills/trustworthy-testing) | Your AI agent says "tested, it works" while bugs are still there. Makes its tests able to fail, and fixes every bug it finds along the way in the UI, the backend, or the database. |
+
+### What each skill fixes
+
+**agent-ready-warehouse**
+
+![agent-ready-warehouse: without the skill the agent queries Salesforce, Jira and Slack MCP servers and gets a wrong number; with it the agent reads the AGENTS.ROOT map, queries the modeled warehouse and matches the dashboard](docs/images/agent-ready-warehouse.svg)
+
+**trustworthy-testing**
+
+![trustworthy-testing: without the skill the agent reports "everything works" and misses a copied expected value, a time zone bug in the database, a double submit and a broken label; with it each check has an expected value, three bugs are fixed and re-tested, and untested areas are named](docs/images/trustworthy-testing.svg)
 
 ## How to use
 
