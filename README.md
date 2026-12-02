@@ -1,1 +1,75 @@
 # real-skills
+
+Open-source [Agent Skills](https://agentskills.io) for real coding problems.
+
+## What this is for
+
+AI coding agents are good at general programming. They still get stuck on the problems that cost developers hours: a misleading error message, a version upgrade with a hidden trap, a bug that only shows up in CI, or a config that silently does the wrong thing. The fix is usually known; someone already lost a day finding it.
+
+A **skill** packages that fix so an agent can use it. It's a folder with a `SKILL.md` file that tells the agent:
+
+1. **When it applies**: the symptoms and error messages that point to this problem.
+2. **How to confirm it**: the check that proves this is the real cause.
+3. **How to fix it**: the smallest change that fixes the root cause.
+4. **How to verify it**: the command that proves the fix worked.
+5. **Gotchas**: the fixes that look right but aren't.
+
+Every skill here comes from a problem someone actually hit and fixed. Generic advice the model already knows doesn't belong here.
+
+Skills follow the open [Agent Skills spec](https://agentskills.io/specification), so they work in Claude Code, Claude.ai, the Claude API, and other agents that support the standard, such as Cursor, Codex, and Gemini CLI.
+
+## Skills
+
+| Skill | Problem it solves |
+|-------|-------------------|
+| _None yet._ | [Add the first one](CONTRIBUTING.md). |
+
+## How to use
+
+### 1. Install
+
+**Claude Code.** Add this repo as a plugin marketplace, then install it:
+
+```
+/plugin marketplace add amanyadav721/real-skills
+/plugin install real-skills@real-skills
+```
+
+To get new skills later, run `/plugin marketplace update real-skills`.
+
+**Other agents (Cursor, Codex, Gemini CLI, and more).** Use the [skills](https://github.com/vercel-labs/skills) CLI:
+
+```bash
+npx skills add amanyadav721/real-skills
+```
+
+It installs into the current project by default; add `-g` to install for all your projects. To install one skill only, add `--skill <skill-name>`. To update, run `npx skills update`.
+
+**Claude.ai.** Zip a skill's folder from [`skills/`](skills) and upload it as a custom skill. See [Using skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude).
+
+**Manually.** Copy a folder from [`skills/`](skills) into `~/.claude/skills/` (all your projects) or `.claude/skills/` (one project).
+
+### 2. Use
+
+You don't need to do anything special. Describe your problem the way you normally would, for example by pasting the error. The agent reads each installed skill's description and loads the matching skill on its own.
+
+To call a skill directly, name it ("use the `<skill-name>` skill"). In Claude Code you can also type `/real-skills:<skill-name>`, or `/<skill-name>` if you copied the skill into a skills folder yourself.
+
+## What's in the repo
+
+```
+skills/<skill-name>/
+├── SKILL.md       # required: frontmatter (name, description) + instructions
+├── scripts/       # optional: code the agent can run
+├── references/    # optional: docs the agent reads only when needed
+└── assets/        # optional: templates, sample files
+template/SKILL.md  # copy this to start a new skill
+```
+
+## Contributing
+
+Hit a problem that cost you hours, and fixed it? Turn it into a skill so nobody's agent has to rediscover it. See [CONTRIBUTING.md](CONTRIBUTING.md) for what makes a great skill and how to add one.
+
+## License
+
+[MIT](LICENSE)
