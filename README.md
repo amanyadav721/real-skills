@@ -22,7 +22,7 @@ Skills follow the open [Agent Skills spec](https://agentskills.io/specification)
 
 | Skill | Problem it solves |
 |-------|-------------------|
-| _None yet._ | [Add the first one](CONTRIBUTING.md). |
+| [agent-ready-warehouse](skills/agent-ready-warehouse) | Your AI agent gives wrong answers to data questions, or you're about to wire it to Salesforce or Jira through MCP servers. Sets up the open Agents Schema standard so the agent queries your modeled warehouse with a map of what everything means. |
 
 ## How to use
 
