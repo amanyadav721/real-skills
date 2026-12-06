@@ -24,6 +24,7 @@ Skills follow the open [Agent Skills spec](https://agentskills.io/specification)
 
 | Skill | Problem it solves |
 |-------|-------------------|
+| [agent-domain-guardrails](skills/agent-domain-guardrails) | Your AI agent makes tool calls that pass the schema but break business rules, like refunding more than the order total. Adds deterministic domain checks (Pydantic, SPARQL, SHACL) before and after each tool call, with a Claude Code hook example. |
 | [agent-ready-warehouse](skills/agent-ready-warehouse) | Your AI agent gives wrong answers to data questions, or you're about to wire it to Salesforce or Jira through MCP servers. Sets up the open Agents Schema standard so the agent queries your modeled warehouse with a map of what everything means. |
 | [trustworthy-testing](skills/trustworthy-testing) | Your AI agent says "tested, it works" while bugs are still there. Makes its tests able to fail, and fixes every bug it finds along the way in the UI, the backend, or the database. |
 
